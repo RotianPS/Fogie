@@ -136,6 +136,14 @@
 // Sekmeler: tıkla ya da ok tuşlarıyla geç
 (function () {
   var tabs = [].slice.call(document.querySelectorAll(".tab"));
+  var bar = document.querySelector(".tabs");
+  // Koyu gri seçili alanı seçili sekmenin üstüne taşır (CSS geçişi kaydırma animasyonunu yapar)
+  function slide() {
+    var cur = tabs.filter(function (t) { return t.getAttribute("aria-selected") === "true"; })[0];
+    if (!cur || !bar) return;
+    bar.style.setProperty("--x", cur.offsetLeft + "px");
+    bar.style.setProperty("--w", cur.offsetWidth + "px");
+  }
   function select(tab, focus) {
     tabs.forEach(function (t) {
       var on = t === tab;
@@ -143,8 +151,13 @@
       t.tabIndex = on ? 0 : -1;
       document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
     });
+    slide();
     if (focus) tab.focus();
   }
+  slide();
+  requestAnimationFrame(function () { requestAnimationFrame(function () { if (bar) bar.classList.add("ready"); }); }); // ilk konumlama animasyonsuz
+  window.addEventListener("resize", slide);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(slide);
   tabs.forEach(function (t, i) {
     t.addEventListener("click", function () { select(t); });
     t.addEventListener("keydown", function (e) {

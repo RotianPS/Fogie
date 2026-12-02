@@ -117,18 +117,26 @@ a.link:focus-visible .handle { transform: translateX(-1.5rem); }
 
 /* Sekmeler */
 ul[hidden] { display: none; }
-.tabs { display: flex; gap: .25rem; padding: .25rem; margin-bottom: 1rem; background: var(--surface); border-radius: 1.1rem; }
+.tabs { position: relative; display: flex; gap: .25rem; padding: .25rem; margin-bottom: 1rem; background: var(--surface); border-radius: 1.1rem; }
+/* Koyu gri seçili alan: sekmeler arasında kayar. Konum ve genişlik script.js'ten gelir (--x, --w). */
+.tabs::before {
+  content: ""; position: absolute; left: 0; top: .25rem; bottom: .25rem;
+  width: var(--w, calc((100% - .75rem) / 2)); transform: translateX(var(--x, .25rem));
+  background: var(--bg); border-radius: .85rem; pointer-events: none;
+}
+.tabs.ready::before { transition: transform .32s cubic-bezier(.3,.8,.2,1), width .32s cubic-bezier(.3,.8,.2,1); }
 .tab {
+  position: relative; z-index: 1;
   flex: 1; min-height: 2.75rem; border: 0; border-radius: .85rem;
   background: transparent; color: var(--muted);
   font: inherit; font-weight: 600; cursor: pointer;
   transition: background .15s ease, color .15s ease;
 }
-.tab[aria-selected="true"] { background: var(--bg); color: var(--text); }
+.tab[aria-selected="true"] { color: var(--text); } /* zemin: .tabs::before */
 .tab:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 @media (hover: hover) { .tab[aria-selected="false"]:hover { background: var(--accent); color: var(--on-accent); } }
 @media (prefers-reduced-motion: no-preference) { .tabs { animation: rise .5s ease both .12s; } }
-@media (prefers-reduced-motion: reduce) { .tab { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tab, .tabs.ready::before { transition: none; } }
 
 /* Kopyala butonları */
 .row { display: flex; align-items: stretch; gap: .6rem; }
