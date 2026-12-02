@@ -32,3 +32,5 @@ PS kafede ismi Allah olan bir kolla oynamıştım.
 Kalabalık arkadaş grupları benlik değil, sanırım.
 Giyecek kıyafetim yok, yine de albüm almaya devam ediyorum.
 
+Evet kulaklığımın bir adı var, Ahtapot .ᐟ
+
