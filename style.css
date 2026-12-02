@@ -71,7 +71,7 @@ a.link {
 @media (max-width: 360px) {
   a.link { gap: .5rem; padding: .7rem .75rem .7rem .6rem; }
   .left { gap: .55rem; } .ico { width: 2rem; height: 2rem; } .name { font-size: .95rem; }
-  .handle { font-size: .8rem; } .copy { width: 3.25rem; } .row { gap: .5rem; }
+  .copy { width: 3.25rem; } .row { gap: .5rem; }
 }
 .right { position: relative; min-width: 0; flex: 1 1 auto; justify-content: flex-end; text-align: right; }
 .ico {
@@ -83,22 +83,18 @@ a.link {
 }
 .ico svg { width: 1.2rem; height: 1.2rem; }
 .name { font-weight: 600; }
-.handle { display: block; text-align: right; color: var(--muted); font-size: .875rem; transition: color .15s ease, transform .22s cubic-bezier(.2,.8,.2,1); }
 .arrow { position: absolute; right: 0; top: 50%; margin-top: -.5rem; width: 1rem; height: 1rem; opacity: 0; transform: translateX(-4px);
   transition: opacity .2s ease, transform .22s cubic-bezier(.2,.8,.2,1); }
 
 a.link:active { transform: scale(.98); }
 a.link:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-a.link:focus-visible, a.link:focus-visible .handle { background: var(--accent); color: var(--on-accent); }
+a.link:focus-visible { background: var(--accent); color: var(--on-accent); }
 a.link:focus-visible .arrow { opacity: 1; transform: none; }
-a.link:focus-visible .handle { transform: translateX(-1.5rem); }
 
 @media (hover: hover) {
   a.link:hover { background: var(--accent); color: var(--on-accent); transform: translateY(-2px); }
-  a.link:hover .handle { color: var(--on-accent); }
   a.link:hover .ico { transform: rotate(-6deg) scale(1.06); }
   a.link:hover .arrow { opacity: 1; transform: none; }
-  a.link:hover .handle { transform: translateX(-1.5rem); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -113,7 +109,7 @@ a.link:focus-visible .handle { transform: translateX(-1.5rem); }
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   @keyframes pop { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
 }
-@media (prefers-reduced-motion: reduce) { a.link, .ico, .arrow, .handle { transition: none; } }
+@media (prefers-reduced-motion: reduce) { a.link, .ico, .arrow { transition: none; } }
 
 /* Sekmeler */
 ul[hidden] { display: none; }
