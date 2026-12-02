@@ -178,3 +178,29 @@ ul[hidden] { display: none; }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; transform: translate(-50%, 0); } }
+
+/* --- Discord tarzı profil başlığı (önizleme) --- */
+header { text-align: left; margin-bottom: 1.25rem; }
+.profile-row { position: relative; display: flex; align-items: flex-end; gap: .5rem; margin-top: -3.125rem; padding-left: .5rem; }
+.profile-row .portrait { margin: 0; flex: none; align-self: flex-start; }
+h1 { font-size: 1.6rem; margin: .5rem 0 0 .5rem; }
+
+/* Düşünce balonu: dot + balon + üstteki çıkıntı */
+.thought { position: absolute; left: 7.25rem; top: 2.327rem; width: max-content; max-width: calc(100% - 7.25rem); min-width: 0; z-index: 1; }
+.dot { position: absolute; left: -.3rem; top: -1.1rem; width: .7rem; height: .7rem; border-radius: 50%; background: var(--surface); }
+.bubble { position: relative; display: flex; align-items: center; padding: .7rem 1.1rem; border-radius: 1.1rem;
+  background: var(--surface); color: var(--muted); font-size: .95rem; }
+.bubble::before { content: ""; position: absolute; left: .85rem; top: -.65rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--surface); } /* balonun üst kenarına karışan çıkıntı */
+.bubble em { display: block; font-style: normal; font-weight: 600; color: var(--text); }
+.bubble em::before, .bubble em::after { color: var(--muted); font-family: Georgia, "Times New Roman", serif; font-style: normal; font-weight: 700; font-size: 1.5em; line-height: 0; }
+.bubble em::before { content: "\201C"; margin-right: .12em; vertical-align: -.22em; }
+.bubble em::after { content: "\201D"; margin-left: .12em; vertical-align: -.4em; } /* kapanış tırnağı metnin yanında, alt köşeye doğru */
+
+/* Sade giriş: nokta ve balon hafifçe büyüyerek belirir, yazı en son yumuşakça gelir. */
+@media (prefers-reduced-motion: no-preference) {
+  .dot { transform-origin: 50% 50%; animation: pop-in .35s cubic-bezier(.2,.8,.2,1) both .45s; }
+  .bubble { transform-origin: 0 100%; animation: pop-in .4s cubic-bezier(.2,.8,.2,1) both .6s; }
+  .bubble em { animation: ink .3s ease-out both .85s; }
+  @keyframes pop-in { from { opacity: 0; transform: scale(.88); } to { opacity: 1; transform: none; } }
+  @keyframes ink { from { opacity: 0; } to { opacity: 1; } }
+}

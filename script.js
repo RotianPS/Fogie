@@ -216,3 +216,45 @@
     })(buttons[i]);
   }
 })();
+
+// Düşünce balonu: cümleler dusunceler.md dosyasından okunur, sayfa her açıldığında biri rastgele seçilir.
+// Cümle eklemek/silmek için sadece dusunceler.md dosyasını düzenle, bu dosyaya dokunmana gerek yok.
+(function () {
+  var box = document.querySelector(".thought");
+  var el = document.querySelector(".bubble em");
+  if (!box || !el) return;
+
+  function parse(text) {
+    return text.replace(/^\uFEFF/, "").split(/\r?\n/)
+      .map(function (l) { return l.trim().replace(/^[-*]\s+/, ""); })
+      .filter(function (l) { return l && l.charAt(0) !== "#"; });
+  }
+
+  // Metin alt satıra taşınca balon sağda boşluk bırakmasın: satır sayısı değişmeyen en dar genişliğe daralt.
+  function fit() {
+    el.style.width = "";
+    var full = el.offsetWidth, h = el.offsetHeight;
+    if (!full) return;
+    var lo = 0, hi = full;
+    for (var i = 0; i < 12; i++) {
+      var mid = (lo + hi) / 2;
+      el.style.width = mid + "px";
+      if (el.offsetHeight > h) lo = mid; else hi = mid;
+    }
+    el.style.width = Math.ceil(hi) + "px";
+  }
+
+  fetch("dusunceler.md", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (text) {
+      var list = parse(text);
+      if (!list.length) return;
+      el.textContent = list[Math.floor(Math.random() * list.length)];
+      box.hidden = false;
+      fit();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+      window.addEventListener("resize", fit);
+      window.addEventListener("load", fit);
+    })
+    .catch(function () {}); // dosya okunamazsa balon gizli kalır
+})();
