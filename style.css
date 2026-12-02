@@ -191,7 +191,7 @@ h1 { font-size: 1.6rem; margin: .5rem 0 0 .5rem; }
 .bubble { position: relative; display: flex; align-items: center; padding: .7rem 1.1rem; border-radius: 1.1rem;
   background: var(--surface); color: var(--muted); font-size: .95rem; }
 .bubble::before { content: ""; position: absolute; left: .85rem; top: -.65rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--surface); } /* balonun üst kenarına karışan çıkıntı */
-.bubble em { display: block; font-style: normal; font-weight: 600; color: var(--text); }
+.bubble em { display: block; font-style: normal; font-weight: 600; color: var(--text); text-wrap: balance; } /* satırları dengeli böler */
 .bubble em::before, .bubble em::after { color: var(--muted); font-family: Georgia, "Times New Roman", serif; font-style: normal; font-weight: 700; font-size: 1.5em; line-height: 0; }
 .bubble em::before { content: "\201C"; margin-right: .12em; vertical-align: -.22em; }
 .bubble em::after { content: "\201D"; margin-left: .12em; vertical-align: -.4em; } /* kapanış tırnağı metnin yanında, alt köşeye doğru */

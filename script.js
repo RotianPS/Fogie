@@ -231,17 +231,21 @@
   }
 
   // Metin alt satıra taşınca balon sağda boşluk bırakmasın: satır sayısı değişmeyen en dar genişliğe daralt.
+  // Ölçüm kesirli piksel (getComputedStyle) ile yapılır: offsetWidth tam sayıya yuvarlandığı için
+  // genişlik gerçek değerden 0.x px dar kalıp metni gereksiz yere alt satıra atıyordu.
+  function cw() { return parseFloat(getComputedStyle(el).width) || 0; }
   function fit() {
     el.style.width = "";
-    var full = el.offsetWidth, h = el.offsetHeight;
+    var full = cw(), h = el.offsetHeight;
     if (!full) return;
     var lo = 0, hi = full;
-    for (var i = 0; i < 12; i++) {
+    for (var i = 0; i < 16; i++) {
       var mid = (lo + hi) / 2;
       el.style.width = mid + "px";
       if (el.offsetHeight > h) lo = mid; else hi = mid;
     }
-    el.style.width = Math.ceil(hi) + "px";
+    el.style.width = (hi + 0.5) + "px"; // yarım piksellik pay: yuvarlama yüzünden taşma olmasın
+    if (el.offsetHeight > h) el.style.width = full + "px"; // yine de sığmazsa daraltma
   }
 
   fetch("dusunceler.md", { cache: "no-cache" })
