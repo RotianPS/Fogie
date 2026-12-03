@@ -24,11 +24,8 @@ body {
   padding: clamp(1rem, 4vh, 2.5rem) 1.25rem 3rem;
 }
 main { position: relative; width: 100%; max-width: 26rem; }
-/* Masaüstü (geniş ekran + fare): sayfa dikeyde de ortalanır. Telefon/tablet: en üstte sabit. */
-@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
-  body { align-items: center; min-height: 100vh; min-height: 100dvh; padding-block: 2rem; }
-}
-
+/* Sayfa her ekranda dikeyde ortalanır; içerik ekrandan uzunsa sayfa normal şekilde kaydırılır. */
+body { align-items: center; min-height: 100vh; min-height: 100dvh; padding-block: 2rem; }
 header { text-align: center; margin-bottom: 1.5rem; } /* isim → sekmeler = sekmeler → butonlar = 1rem */
 /* Banner: sabit 3:1 oran, tüm ekranlarda aynı oranı korur. Profil fotoğrafı alt kenarına yarı yarıya biner. */
 .banner {
@@ -126,7 +123,7 @@ ul[hidden] { display: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Açılır menü */
-.menu { position:absolute; z-index:30; width:20rem; max-width:calc(100% - .5rem); padding:.4rem; border-radius:1.1rem; background:var(--pop); transform-origin:var(--ox,50%) var(--oy,0);
+.menu { position:absolute; top:0; left:0; z-index:30; width:20rem; max-width:calc(100% - .5rem); padding:.4rem; border-radius:1.1rem; background:var(--pop); transform-origin:var(--ox,50%) var(--oy,0);
   opacity:0; transform:scale(.92) translateY(-4px); pointer-events:none; transition:opacity .1s ease, transform .12s ease; }
 .menu.open { opacity:1; transform:none; pointer-events:auto; transition:opacity .12s ease, transform .2s cubic-bezier(.2,.9,.25,1.12); }
 /* Açıkken başka bir logoya tıklanınca panel yeni yerine kayar (.glide), içerik hızlıca yenilenir (.swap) */
