@@ -207,7 +207,5 @@ I would drive on, to the end with you
 
 as long as i live there are infinite chances
 
-benim adım yoshikage kira. ben 33 yıllar eskisiyim. benim evim kuzey doğu seksiyonun içinde moriohnun nerede tüm villalar ve ben değilim evli. ben çalışıyorum olarak bir eleman için kame yu mağazaları ve ben ev alıyorum her gün tarafından 8 pm in the en sonunda.
-
 even without a form we will never stop walking
 
