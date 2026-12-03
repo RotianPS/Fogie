@@ -6,31 +6,28 @@
 
 # Cümleyi silmek için satırı sil, eklemek için yeni satır aç. Tırnak işareti koymana gerek yok.
 
-Sıcak Çikolata .ᐟ
-ᶻ 𝗓 𐰁 .ᐟ
-Slough bir gün bitecek...
-Saate baksanda anlayamıyorsun bazen zamanı.
-Aiko'yu çok seviyorum .ᐟ
-Ahtopotumla saatlerce yürüyebilirim.
-Chainsaw Man'e Bayılıyorum .ᐟ
-Yağmurlu havada aynı şemsiyenin altında...
-Turta yer misin?
-Burayı gören biri olduğu için çok mutluyum .ᐟ
-En sevdiğim hayvan ren geyiği.
-En sevdiğim şarkı Burn Bright.
-Çocuk parkları hâlâ eğlenceli .ᐟ
-Çünkü bu beni ben yapıyor .ᐟ
-Her şey normal.
-Her şey tuhaf.
-Yüzümü kameralara karşı yaprakla kapattığım o zamanlar .ᐟ
-En iyi süper güç... kendin olmak?
-Şiirleri sever misin?
-Küçük kardeşimi çok seviyorum .ᐟ
-FYS
-Cehennem Varisi Sakatlar
-PS kafede ismi Allah olan bir kolla oynamıştım.
-Kalabalık arkadaş grupları benlik değil, sanırım.
-Giyecek kıyafetim yok, yine de albüm almaya devam ediyorum.
+No matter where you go, everyone's connected
 
-Evet kulaklığımın bir adı var, Ahtapot .ᐟ
+All of this is my design
+
+Tonight's the night
+
+Surprise, motherfucker!
+
+Time is a flat circle
+
+The world needs bad men. We keep the other bad men from the door
+Not if you designed the place, it isn't
+
+Kissed all the boys in your city lights
+
+Left all the stars in your city lights
+
+yesterday is over tomorrow is far away and today is still unknown so let's live today well
+
+And I know there's nothing I can say change that part
+We can leave this world, leave it all behind
+I'm the divider, changer of the scene
+
+Into the dead stream
 
