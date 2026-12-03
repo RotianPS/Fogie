@@ -306,7 +306,8 @@
     for (var i = 0; i < 16; i++) {
       var mid = (lo + hi) / 2;
       el.style.width = mid + "px";
-      if (el.offsetHeight > h) lo = mid; else hi = mid;
+      // Tek kelimelik cümlede satır bölünemez (yükseklik değişmez): taşma da "çok dar" sayılır, yoksa genişlik 0'a iner
+      if (el.offsetHeight > h || el.scrollWidth > mid + 0.5) lo = mid; else hi = mid;
     }
     el.style.width = (hi + 0.5) + "px"; // yarım piksellik pay: yuvarlama yüzünden taşma olmasın
     if (el.offsetHeight > h) el.style.width = full + "px"; // yine de sığmazsa daraltma

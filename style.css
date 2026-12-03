@@ -197,3 +197,19 @@ h1 { font-size: 1.6rem; margin: .5rem 0 0 .5rem; }
   @keyframes pop-in { from { opacity: 0; transform: scale(.88); } to { opacity: 1; transform: none; } }
   @keyframes ink { from { opacity: 0; } to { opacity: 1; } }
 }
+
+/* Geniş ekranda: tam ekran arkaplan resmi + ortada dikey panel. Resmi değiştirmek için assets/background.jpg dosyasını değiştir.
+   Telefonda resim görünmez, sayfa tek panel gibi kalır. */
+@media (min-width: 700px) {
+  body { padding: 0; align-items: stretch; background: #0d0d0e url("assets/background.jpg") center / cover no-repeat fixed; }
+  body::before { content: ""; position: fixed; inset: 0; background: rgba(0, 0, 0, .28); pointer-events: none; }
+  main {
+    position: relative; z-index: 1;
+    width: 36rem; max-width: none;
+    min-height: 100vh; min-height: 100dvh;
+    padding: 2rem 5rem calc(2rem + min(16vh, 7rem));
+    background: var(--bg);
+    display: flex; flex-direction: column; justify-content: center;
+    box-shadow: 0 0 80px rgba(0, 0, 0, .45);
+  }
+}
