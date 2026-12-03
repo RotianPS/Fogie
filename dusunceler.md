@@ -43,3 +43,79 @@ We'll drive on and on and on and on
 The world is ugly
 I'm on the edge, and you're creeping in the dark
 
+Let me see your dreams
+
+You have been living here for as long as you can remember
+
+You'll forgive yourself... won't you?
+
+Everything is going to be okay
+
+There was a HOLE here. It's gone now
+
+In my restless dreams, I see that town
+
+I am a disease eating away at the kindness others have shown me
+
+Truth is, I've never been to school either
+
+I'll teach you everything
+
+Why... didn't I kill him when we first met?
+
+Wanna run away together?
+
+Pray for the best, but prepare for the worst
+
+This isn't going to have a happy ending
+
+What's in the box?!
+
+I want to draw manga with you
+
+Remember. Survive. Run.
+
+If you ain't scared, you ain't human
+
+Nothing can make you safe. All you can do is be ready
+
+Luck don't live out here
+
+There are no two words in the English language more harmful than 'good job'
+
+Were you rushing or were you dragging?
+
+We accept the love we think we deserve
+
+And in that moment, I swear we were infinite
+
+We can be heroes, just for one day
+
+Which would be worse: to live as a monster, or to die as a good man?
+
+You mustn't be afraid to dream a little bigger, darlin'
+
+An idea is like a virus. Resilient. Highly contagious
+
+You're waiting for a train. A train that will take you far away
+
+Call it
+
+What's the most you've ever lost on a coin toss?
+
+You can't stop what's coming
+
+I haven't slept in a year
+
+If you were any thinner, you wouldn't exist
+
+Who are you?
+
+I know who I am
+
+Close your eyes, but keep your mind wide open
+
+Terabithia is a secret place, and you can't tell anyone about it
+
+It's a place where you can be anything you want
+
