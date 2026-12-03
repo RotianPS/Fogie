@@ -1,11 +1,3 @@
-# Düşünce balonu cümleleri
-
-# Her satıra bir cümle yaz. Sayfa her açıldığında bunlardan biri rastgele gösterilir.
-
-# "#" ile başlayan satırlar (bunlar gibi) ve boş satırlar sayılmaz.
-
-# Cümleyi silmek için satırı sil, eklemek için yeni satır aç. Tırnak işareti koymana gerek yok.
-
 No matter where you go, everyone's connected
 
 All of this is my design
@@ -208,4 +200,10 @@ I'm thinking to myself, that I've done something wrong
 Author of scars, sky void of stars
 
 'Cause we all wanna party, when the funeral ends
+
+Hand in mine, into your ice blues
+
+I would drive on, to the end with you
+
+
 
