@@ -154,7 +154,10 @@
       var on = t === tab;
       t.setAttribute("aria-selected", on ? "true" : "false");
       t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      var panel = document.getElementById(t.getAttribute("aria-controls"));
+      panel.hidden = !on;
+      panel.classList.remove("enter");
+      if (on) { void panel.offsetWidth; panel.classList.add("enter"); } // geçiş animasyonunu yeniden başlat
     });
     slide();
     if (focus) tab.focus();
@@ -181,6 +184,7 @@
   var live = document.getElementById("live");
   var mTitle = document.getElementById("menu-title"), mChip = document.getElementById("menu-chip");
   var mOpen = document.getElementById("m-open"), mCopy = document.getElementById("m-copy");
+  var caret = document.getElementById("menu-caret");
   var mLabel = document.getElementById("m-copy-label"), mVal = document.getElementById("m-copy-val");
   var cur = null;
 
@@ -212,8 +216,10 @@
 
   function openMenu(tile, viaKey) {
     if (cur === tile) { closeMenu(true); return; }
+    var moving = !!cur; // zaten açıkken başka logoya geçiliyor: panel kayarak yer değiştirir
     if (cur) cur.setAttribute("aria-expanded", "false");
     cur = tile; tile.setAttribute("aria-expanded", "true");
+    menu.classList.toggle("glide", moving);
     mTitle.textContent = tile.dataset.name;
     mChip.innerHTML = tile.querySelector(".ico").innerHTML;
     mOpen.href = tile.dataset.href;
@@ -223,12 +229,18 @@
     // Konum: logonun altı, yer yoksa üstü; yatayda main içinde kalır
     var m = main.getBoundingClientRect(), r = tile.getBoundingClientRect();
     var w = menu.offsetWidth, h = menu.offsetHeight;
-    var left = Math.max(0, Math.min(r.left + r.width / 2 - w / 2 - m.left, m.width - w));
-    var below = r.bottom + 8 + h <= window.innerHeight || r.top - 8 - h < 0;
+    var gap = 14; // üçgene yer bırakır
+    var cx = r.left + r.width / 2 - m.left;
+    var left = Math.max(0, Math.min(cx - w / 2, m.width - w));
+    var below = r.bottom + gap + h <= window.innerHeight || r.top - gap - h < 0;
     menu.style.left = left + "px";
-    menu.style.top = (below ? r.bottom - m.top + 8 : r.top - m.top - h - 8) + "px";
-    menu.style.setProperty("--ox", (r.left + r.width / 2 - m.left - left) + "px");
+    menu.style.top = (below ? r.bottom - m.top + gap : r.top - m.top - h - gap) + "px";
+    var ax = Math.max(22, Math.min(cx - left, w - 22)); // üçgen panelin yuvarlak köşelerine girmesin
+    caret.style.setProperty("--ax", ax + "px");
+    menu.style.setProperty("--ox", ax + "px");
     menu.style.setProperty("--oy", below ? "0" : "100%");
+    menu.classList.toggle("up", !below);
+    if (moving) { menu.classList.remove("swap"); void menu.offsetWidth; menu.classList.add("swap"); }
     menu.classList.add("open");
     if (viaKey) mOpen.focus();
   }
@@ -236,7 +248,7 @@
     if (!cur) return;
     var t = cur; cur = null;
     t.setAttribute("aria-expanded", "false");
-    menu.classList.remove("open"); menu.setAttribute("aria-hidden", "true");
+    menu.classList.remove("open", "glide", "swap"); menu.setAttribute("aria-hidden", "true");
     if (refocus) t.focus();
   }
 
