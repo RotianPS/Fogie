@@ -126,11 +126,16 @@
   window.addEventListener("pointerdown", unlock, { once: true });
   window.addEventListener("keydown", unlock, { once: true });
 
-  var links = document.querySelectorAll("a.link, .tab, .copy");
-  for (var i = 0; i < links.length; i++) {
-    links[i].addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse" && (e.currentTarget.classList.contains("link") || e.currentTarget.classList.contains("copy"))) hover(); });
-    links[i].addEventListener("click", click);
-  }
+  // Sesler: logolara (.tile) ve menü seçeneklerine (.item) hover, hepsine tıklama. Menü sonradan açıldığı için
+  // dinleyiciler belge düzeyinde (event delegation) çalışır.
+  document.addEventListener("pointerover", function (e) {
+    if (e.pointerType !== "mouse") return;
+    var t = e.target.closest && e.target.closest(".tile, .item");
+    if (t && !t.contains(e.relatedTarget)) hover();
+  });
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest(".tile, .tab, .item")) click();
+  });
 })();
 
 // Sekmeler: tıkla ya da ok tuşlarıyla geç
@@ -169,9 +174,17 @@
   });
 })();
 
-// Kopyala butonları: kullanıcı adını / arkadaş kodunu panoya alır
+// Logo menüsü: logoya tıklayınca altında "Open link" ve "Copy ..." seçenekleri açılır
 (function () {
+  var main = document.querySelector("main"), menu = document.getElementById("menu");
+  if (!main || !menu) return;
   var live = document.getElementById("live");
+  var mTitle = document.getElementById("menu-title"), mChip = document.getElementById("menu-chip");
+  var mOpen = document.getElementById("m-open"), mCopy = document.getElementById("m-copy");
+  var mLabel = document.getElementById("m-copy-label"), mVal = document.getElementById("m-copy-val");
+  var cur = null;
+
+  // Bildirim: "Username copied to clipboard!"
   var toast = document.getElementById("toast"), toastTimer = null;
   function showToast(kind) {
     if (!toast) return;
@@ -196,25 +209,64 @@
     }
     return legacy(text);
   }
-  var buttons = document.querySelectorAll(".copy");
-  for (var i = 0; i < buttons.length; i++) {
-    (function (btn) {
-      var timer = null;
-      btn.addEventListener("click", function () {
-        copyText(btn.getAttribute("data-copy")).then(function () {
-          btn.classList.add("copied");
-          showToast(btn.getAttribute("data-kind") || "text");
-          btn.setAttribute("aria-label", "Copied");
-          if (live) live.textContent = btn.getAttribute("data-kind") + " copied: " + btn.getAttribute("data-copy");
-          clearTimeout(timer);
-          timer = setTimeout(function () {
-            btn.classList.remove("copied");
-            btn.setAttribute("aria-label", "Copy " + btn.getAttribute("data-kind"));
-          }, 1600);
-        }).catch(function () {});
-      });
-    })(buttons[i]);
+
+  function openMenu(tile, viaKey) {
+    if (cur === tile) { closeMenu(true); return; }
+    if (cur) cur.setAttribute("aria-expanded", "false");
+    cur = tile; tile.setAttribute("aria-expanded", "true");
+    mTitle.textContent = tile.dataset.name;
+    mChip.innerHTML = tile.querySelector(".ico").innerHTML;
+    mOpen.href = tile.dataset.href;
+    mLabel.textContent = "Copy " + tile.dataset.kind;
+    mVal.textContent = tile.dataset.copy;
+    menu.setAttribute("aria-hidden", "false");
+    // Konum: logonun altı, yer yoksa üstü; yatayda main içinde kalır
+    var m = main.getBoundingClientRect(), r = tile.getBoundingClientRect();
+    var w = menu.offsetWidth, h = menu.offsetHeight;
+    var left = Math.max(0, Math.min(r.left + r.width / 2 - w / 2 - m.left, m.width - w));
+    var below = r.bottom + 8 + h <= window.innerHeight || r.top - 8 - h < 0;
+    menu.style.left = left + "px";
+    menu.style.top = (below ? r.bottom - m.top + 8 : r.top - m.top - h - 8) + "px";
+    menu.style.setProperty("--ox", (r.left + r.width / 2 - m.left - left) + "px");
+    menu.style.setProperty("--oy", below ? "0" : "100%");
+    menu.classList.add("open");
+    if (viaKey) mOpen.focus();
   }
+  function closeMenu(refocus) {
+    if (!cur) return;
+    var t = cur; cur = null;
+    t.setAttribute("aria-expanded", "false");
+    menu.classList.remove("open"); menu.setAttribute("aria-hidden", "true");
+    if (refocus) t.focus();
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest(".tile");
+    if (t) { openMenu(t, e.detail === 0); return; } // e.detail === 0: klavye (Enter/Space)
+    if (!menu.contains(e.target)) closeMenu(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!cur) return;
+    if (e.key === "Escape") { e.preventDefault(); closeMenu(true); }
+    else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      var items = [mOpen, mCopy], i = items.indexOf(document.activeElement);
+      items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus();
+    } else if (e.key === "Tab" || (e.target.closest && e.target.closest(".tab"))) closeMenu(false);
+  });
+  window.addEventListener("scroll", function () { closeMenu(false); }, { passive: true });
+  window.addEventListener("resize", function () { closeMenu(false); });
+  mOpen.addEventListener("click", function () { closeMenu(false); });
+
+  mCopy.addEventListener("click", function () {
+    var t = cur; if (!t) return;
+    var text = t.dataset.copy, kind = t.dataset.kind || "text";
+    copyText(text).then(function () {
+      showToast(kind);
+      if (live) live.textContent = kind + " copied: " + text;
+    }).catch(function () {});
+    closeMenu(true);
+  });
 })();
 
 // Düşünce balonu: cümleler dusunceler.md dosyasından okunur, sayfa her açıldığında biri rastgele seçilir.

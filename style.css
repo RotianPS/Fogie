@@ -1,6 +1,7 @@
 :root {
   --bg: #1c1c1e;
   --surface: #2c2c2e;
+  --pop: #3a3a3c;
   --text: #f2f2f7;
   --muted: #a1a1a6;
   --accent: #ffffff;
@@ -22,7 +23,7 @@ body {
   justify-content: center;
   padding: clamp(1rem, 4vh, 2.5rem) 1.25rem 3rem;
 }
-main { width: 100%; max-width: 26rem; }
+main { position: relative; width: 100%; max-width: 26rem; }
 /* Masaüstü (geniş ekran + fare): sayfa dikeyde de ortalanır. Telefon/tablet: en üstte sabit. */
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
   body { align-items: center; min-height: 100vh; min-height: 100dvh; padding-block: 2rem; }
@@ -55,46 +56,23 @@ h1 {
   overflow-wrap: anywhere;
 }
 
-ul { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; } /* minmax(0,…): dar ekranda satır ekrandan taşmasın */
-a.link {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  min-height: 3.75rem;
-  padding: .7rem 1rem .7rem .75rem;
-  background: var(--surface);
-  color: var(--text);
-  text-decoration: none;
-  border-radius: 1.1rem;
+ul { list-style: none; padding: 0; }
+/* İkon ızgarası: sadece uygulama logoları. Tıklayınca altında menü açılır (Open link / Copy). */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.25rem, 1fr)); gap: .75rem; }
+.tile {
+  width: 100%; aspect-ratio: 1; border: 0; padding: 0;
+  display: grid; place-items: center;
+  border-radius: 1.1rem; background: var(--surface); color: var(--text); cursor: pointer;
   transition: transform .22s cubic-bezier(.2,.8,.2,1), background .15s ease, color .15s ease;
 }
-.left, .right { display: flex; align-items: center; }
-.left { gap: .85rem; flex: none; }
-@media (max-width: 360px) {
-  a.link { gap: .5rem; padding: .7rem .75rem .7rem .6rem; }
-  .left { gap: .55rem; } .ico { width: 2rem; height: 2rem; } .name { font-size: .95rem; }
-  .copy { width: 3.25rem; } .row { gap: .5rem; }
-}
-.right { position: relative; min-width: 0; flex: 1 1 auto; justify-content: flex-end; text-align: right; }
-.ico {
-  display: grid; place-items: center;
-  width: 2.3rem; height: 2.3rem; border-radius: .75rem;
-  background: var(--bg);
-  color: var(--text);
-  transition: color .15s ease, transform .25s cubic-bezier(.2,.8,.2,1);
-}
-.ico svg { width: 1.2rem; height: 1.2rem; }
-.name { font-weight: 600; }
-.arrow { position: absolute; right: 0; top: 50%; margin-top: -.5rem; width: 1rem; height: 1rem; opacity: 0; transform: translateX(-4px);
-  transition: opacity .2s ease, transform .22s cubic-bezier(.2,.8,.2,1); }
-
-a.link:active { transform: scale(.98); }
-a.link:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-a.link:focus-visible { background: var(--accent); color: var(--on-accent); }
-a.link:focus-visible .arrow { opacity: 1; transform: none; }
-
+.tile .ico { display: grid; place-items: center; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.tile .ico svg { width: 2.25rem; height: 2.25rem; }
+.tile:active { transform: scale(.96); }
+.tile:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.tile[aria-expanded="true"], .tile:focus-visible { background: var(--accent); color: var(--on-accent); }
 @media (hover: hover) {
-  a.link:hover { background: var(--accent); color: var(--on-accent); transform: translateY(-2px); }
-  a.link:hover .ico { transform: rotate(-6deg) scale(1.06); }
-  a.link:hover .arrow { opacity: 1; transform: none; }
+  .tile:hover { background: var(--accent); color: var(--on-accent); transform: translateY(-2px); }
+  .tile:hover .ico { transform: rotate(-6deg) scale(1.08); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -109,7 +87,7 @@ a.link:focus-visible .arrow { opacity: 1; transform: none; }
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   @keyframes pop { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
 }
-@media (prefers-reduced-motion: reduce) { a.link, .ico, .arrow { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tile, .tile .ico, .item, .item svg, .item span, .menu { transition: none; } }
 
 /* Sekmeler */
 ul[hidden] { display: none; }
@@ -134,33 +112,34 @@ ul[hidden] { display: none; }
 @media (prefers-reduced-motion: no-preference) { .tabs { animation: rise .5s ease both .12s; } }
 @media (prefers-reduced-motion: reduce) { .tab, .tabs.ready::before { transition: none; } }
 
-/* Kopyala butonları */
-.row { display: flex; align-items: stretch; gap: .6rem; }
-.row a.link { flex: 1; min-width: 0; }
-.copy {
-  flex: none; width: 3.75rem;
-  display: grid; place-items: center;
-  border: 0; border-radius: 1.1rem; padding: 0;
-  background: var(--surface); color: var(--text);
-  cursor: pointer;
-  transition: transform .22s cubic-bezier(.2,.8,.2,1), background .15s ease, color .15s ease;
-}
-.copy svg { grid-area: 1 / 1; width: 1.3rem; height: 1.3rem; transition: opacity .15s ease, transform .22s cubic-bezier(.2,.8,.2,1); }
-.copy .c-back, .copy .c-front { transition: transform .22s cubic-bezier(.2,.8,.2,1); }
-.copy .i-check { opacity: 0; transform: scale(.6); }
-.copy:active { transform: scale(.96); }
-.copy:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; background: var(--accent); color: var(--on-accent); }
-.copy.copied { background: var(--accent); color: var(--on-accent); }
-.copy.copied .i-copy { opacity: 0; transform: scale(.6); }
-.copy.copied .i-check { opacity: 1; transform: none; }
-@media (hover: hover) {
-  .copy:hover { background: var(--accent); color: var(--on-accent); transform: translateY(-2px); }
-  .copy:hover svg.i-copy { transform: scale(1.08); }
-  .copy:hover .c-back { transform: translate(-1.4px, -1.4px); }
-  .copy:hover .c-front { transform: translate(1.4px, 1.4px); }
-}
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@media (prefers-reduced-motion: reduce) { .copy, .copy svg, .copy .c-back, .copy .c-front { transition: none; } }
+
+/* Açılır menü */
+.menu { position:absolute; z-index:30; width:20rem; max-width:calc(100% - .5rem); padding:.4rem; border-radius:1.1rem; background:var(--pop); transform-origin:var(--ox,50%) var(--oy,0);
+  opacity:0; transform:scale(.94) translateY(-4px); pointer-events:none; transition:opacity .14s ease, transform .2s cubic-bezier(.2,.8,.2,1); }
+.menu.open { opacity:1; transform:none; pointer-events:auto; }
+.menu-head { display:flex; align-items:center; gap:.7rem; padding:.45rem .5rem .75rem; margin-bottom:.4rem; border-bottom:1px solid rgba(255,255,255,.1); }
+.menu-chip { flex:none; display:grid; place-items:center; width:2.4rem; height:2.4rem; border-radius:.8rem; background:var(--bg); color:var(--text); }
+.menu-chip svg { width:1.35rem; height:1.35rem; }
+.menu-name { font-size:1.1rem; font-weight:700; letter-spacing:.01em; line-height:1.2; color:var(--text); }
+.item { width:100%; display:flex; align-items:center; gap:.7rem; min-height:2.9rem; padding:.45rem .7rem; border:0; border-radius:.8rem; background:transparent; color:var(--text); font:inherit; font-weight:600; text-align:left; text-decoration:none; cursor:pointer; transition:background .12s ease,color .12s ease; }
+.item svg { flex:none; width:1.2rem; height:1.2rem; }
+.item > span:first-of-type, #m-copy-label { white-space:nowrap; }
+.item .sub { margin-left:auto; min-width:0; max-width:9rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:500; font-size:.82rem; color:var(--muted); transition:color .12s ease; }
+.item:focus-visible { background:var(--accent); color:var(--on-accent); outline:none; }
+.item svg, .item span { transition:transform .22s cubic-bezier(.2,.8,.2,1), color .12s ease; }
+.item:active { transform:scale(.98); }
+@media (hover:hover) {
+  .item:hover { background:var(--accent); color:var(--on-accent); }
+  .item:hover svg { transform:translate(1px,-1px) scale(1.08); }
+  .item:hover > span:not(.sub) { transform:translateX(2px); }
+  .item:hover .c-back { transform:translate(-1.4px,-1.4px); }
+  .item:hover .c-front { transform:translate(1.4px,1.4px); }
+  .item:hover svg.copy-ic { transform:scale(1.08); }
+}
+.item .c-back, .item .c-front { transition:transform .22s cubic-bezier(.2,.8,.2,1); }
+.item:focus-visible .sub { color:#6e6e73; }
+@media (hover:hover) { .item:hover .sub { color:#6e6e73; } }
 
 /* Bildirim: "Copied to clipboard!" */
 .toast {
