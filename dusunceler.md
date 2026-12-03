@@ -209,15 +209,3 @@ Author of scars, sky void of stars
 
 'Cause we all wanna party, when the funeral ends
 
-
-
-
-
-
-
-
-
-
-
-
-
