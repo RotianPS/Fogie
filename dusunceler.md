@@ -31,3 +31,15 @@ I'm the divider, changer of the scene
 
 Into the dead stream
 
+It's not fair when you say that I didn't try
+You know I could be just like you
+
+Break away from everybody
+
+Break away from everything
+
+There's nothin' more dangerous than somethin' to prove
+We'll drive on and on and on and on
+The world is ugly
+I'm on the edge, and you're creeping in the dark
+
