@@ -119,3 +119,105 @@ Terabithia is a secret place, and you can't tell anyone about it
 
 It's a place where you can be anything you want
 
+Would I die for you?
+
+Would I lie for you?
+
+Shotgun sinners, wild-eyed jokers
+
+She won't stop me, put it down
+
+Well, it better be black and it better be tight and it better be just my size!
+
+I'm not askin', you're not tellin'
+
+Out nowhere, take me out there
+
+Far away and save me from my
+
+I'm not laughin', you're not jokin'
+
+Isolate
+
+I'm the I in isolation
+
+I sepnt my high school career
+
+So I could watch all my heroes sell a car on TV
+
+Breathin' or sleepin' or screamin' or waitin' for the man to call
+
+Call the police, this whole place is gonna burn
+
+What I'd do just to get back in her arms
+
+Can't find my way home, but it's through you and I know
+
+Come on angel, don't you cry
+
+I've been shattered by the ones I thought I loved
+
+You left me here like a chalk outline
+
+Over and over, oven and over
+
+With two X's on my eyes
+
+I'm livin' life like a deathwish, born to be a bit reckless
+
+There's no sign of life, silence in the room
+
+If I died, we'd be together
+
+If I crash on the couch, can ı sleep in my clothes?
+
+Take off your clothes and dream that fame
+
+C'mon and feel that shame
+
+If that's the worst you've got better put your fingers back to the keys
+What's the worst that I can say?
+
+Nobody knows I dream about it, this is my imagination
+
+If you were dead or still alive, I don't care
+
+I get the message, I learned my lesson
+
+'Cause this is a wasteland, my only retreat
+With heaven above you, there's hell over me
+
+I can't stop the rain, but I can stop the tears
+
+No longer live that life, you should have learned by now
+
+You think you've won this fight, you've only lost your mind
+
+Well, never again and never again
+
+They gave us two shots to the back of the head
+
+Without you is how I disappear
+
+And if you could talk to me, tell me if it's so, That all the good girls go to heaven
+
+I'm just a ghost, so, I can't hurt you anymore
+
+I'm thinking to myself, that I've done something wrong
+
+Author of scars, sky void of stars
+
+'Cause we all wanna party, when the funeral ends
+
+
+
+
+
+
+
+
+
+
+
+
+
